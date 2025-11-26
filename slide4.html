@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slide 4 - Birthday Story Game</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ff84c8, #ffd6e9);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ✨ Glitter Particle Effect */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 180%;
+            height: 180%;
+            background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px);
+            background-size: 5px 5px;
+            animation: glitter 4s linear infinite;
+            opacity: 0.45;
+        }
+
+        @keyframes glitter {
+            from { transform: translateY(0); }
+            to { transform: translateY(-200px); }
+        }
+
+        .slide-container {
+            width: 85%;
+            max-width: 650px;
+            background: rgba(255, 240, 250, 0.45);
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 190, 225, 0.7);
+            box-shadow: 0 0 25px rgba(255,135,185,0.5);
+            animation: fadeIn 1.1s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 34px;
+            color: #964275;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-shadow: 0 0 12px rgba(255, 180, 220, 0.9);
+        }
+
+        .message {
+            font-size: 18px;
+            color: #800b3f;
+            margin-bottom: 25px;
+            text-shadow: 0 0 6px rgba(255, 170, 210, 0.4);
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.28);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 200, 230, 0.6);
+            box-shadow: 0 0 20px rgba(255, 140, 190, 0.4);
+        }
+
+        .scene-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #b637a1;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            min-height: 60px;
+            text-shadow: 0 0 8px rgba(255,180,210,0.8);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .choice {
+            padding: 12px 20px;
+            background: #ffffff;
+            border: 1.5px solid #ffb1d8;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.25s;
+            color: #b24d7f;
+            box-shadow: 0 3px 10px rgba(255,130,180,0.4);
+        }
+
+        .choice:hover {
+            transform: scale(1.07);
+            background: #ffe3f2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <h1 class="title">Birthday Story Game 🎮✨</h1>
+        <p class="message">Pilih jalur ceritamu! Setiap pilihan bakal nentuin nasib kamu hari ini 🤭💖</p>
+
+        <div id="story-box" class="story-box">
+            <div id="scene-text" class="scene-text"></div>
+            <div id="choice-buttons" class="choices"></div>
+        </div>
+    </div>
+
+    <script>
+        const scenes = [
+            {
+                text: "Kamu bangun pagi dengan mood yang…",
+                choices: [
+                    { label: "A. Ceria banget 😆", next: 1 },
+                    { label: "B. Mager, sumpah 😴", next: 2 },
+                    { label: "C. Biasa aja", next: 1 }
+                ]
+            },
+            {
+                text: "Kamu lihat notif. Ada pesan dari seseorang...",
+                choices: [
+                    { label: "A. Langsung buka", next: 3 },
+                    { label: "B. Cuek dulu", next: 2 },
+                    { label: "C. Screenshot dulu baru buka 🤣", next: 3 }
+                ]
+            },
+            {
+                text: "Kamu memutuskan rebahan. Tiba-tiba ada yang ketuk pintu kos kamu…",
+                choices: [
+                    { label: "A. Pura-pura tidur", next: 3 },
+                    { label: "B. Buka pintu walau acak-acakan", next: 3 },
+                ]
+            },
+            {
+                text: "Ternyata itu cuma angin. Kamu akhirnya sadar kalau hari ini ulang tahun kamu 😭✨💗",
+                choices: [
+                    { label: "Lanjut", next: "end" }
+                ]
+            }
+        ];
+
+        function loadScene(index) {
+            const scene = scenes[index];
+            document.getElementById("scene-text").textContent = scene.text;
+
+            const btnBox = document.getElementById("choice-buttons");
+            btnBox.innerHTML = "";
+
+            scene.choices.forEach(choice => {
+                const btn = document.createElement("button");
+                btn.className = "choice";
+                btn.textContent = choice.label;
+                btn.onclick = () => {
+                    if (choice.next === "end") {
+                        window.location.href = "slide5.html";
+                    } else {
+                        loadScene(choice.next);
+                    }
+                };
+                btnBox.appendChild(btn);
+            });
+        }
+
+        loadScene(0);
+    </script>
+</body>
+</html>

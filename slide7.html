@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slide 7 - Birthday Song</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ffb6ec, #ffd1a8, #b8e4ff);
+            background-size: 400% 400%;
+            animation: gradientFlow 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.45);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            backdrop-filter: blur(8px);
+            width: 90%;
+            max-width: 450px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff3ea5;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: #444;
+        }
+
+        .audio-box {
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .closing {
+            margin-top: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <h1 class="title">💖 Happy Birthday 💖</h1>
+        <p class="message">Dengerin dulu dong ini suaranya biar makin kerasa vibes ultahnya 🎶🎂</p>
+
+        <div class="audio-box">
+            <audio id="bdaySong" controls>
+                <source src="katakata.mp3" type="audio/mp3" />
+                Browser kamu tidak mendukung audio.
+            </audio>
+        </div>
+
+        <p class="closing">Terima kasih sudah sampai akhir 🎉 Semoga hari kamu menyenangkan dan penuh kebahagiaan ✨</p>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bdaySong');
+        const playHint = document.createElement('div');
+        playHint.style.fontSize = '13px';
+        playHint.style.color = '#666';
+        playHint.style.marginTop = '10px';
+        playHint.textContent = 'Klik tombol play di audio player jika tidak otomatis mulai.';
+        document.querySelector('.audio-box').appendChild(playHint);
+    </script>
+</body>
+</html>

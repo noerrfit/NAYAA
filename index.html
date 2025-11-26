@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slide 1 - Ucapan Ulang Tahun</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(145deg, #ffd6e8, #ece0ff, #ffe7d1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Aesthetic floating shapes */
+        .float {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.32);
+            border-radius: 30px;
+            filter: blur(5px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .f1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .f2 { top: 70%; left: 75%; width: 150px; height: 150px; animation-delay: 2s; }
+        .f3 { top: 45%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Card */
+        .slide-container {
+            position: relative;
+            text-align: center;
+            width: 85%;
+            max-width: 550px;
+            background: #ffffffd8;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 0 35px rgba(255, 169, 199, 0.35);
+            animation: fadeIn 1s ease;
+            border: 2px solid rgba(255, 202, 228, 0.7);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .title {
+            font-family: "Pacifico", cursive;
+            font-size: 38px;
+            color: #ff77ab;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(255, 93, 150, 0.25);
+        }
+
+        .message {
+            font-size: 17px;
+            color: #5f4b66;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .question {
+            font-size: 21px;
+            font-weight: 600;
+            color: #8d5cab;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        button {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.25s;
+            font-weight: 600;
+        }
+
+        .btn-yes {
+            background: #ff94c2;
+            color: white;
+            position: relative;
+        }
+
+        .btn-no {
+            background: #b19bff;
+            color: white;
+        }
+
+        .btn-no:hover {
+            background: #9b85ff;
+            transform: translateY(-3px);
+        }
+
+        .btn-yes.move {
+            transition: transform 0.25s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Shapes Cantik -->
+    <div class="float f1"></div>
+    <div class="float f2"></div>
+    <div class="float f3"></div>
+
+    <div class="slide-container">
+        <h1 class="title">Selamat Ulang Tahun! 🎀🎉</h1>
+
+        <p class="message">
+            Semoga tahun ini penuh kebahagiaan, keberanian, dan momen manis yang bikin kamu makin bersinar.
+            Hari ini spesial banget, jadi jawab jujur pertanyaan ini yaa 💗✨
+        </p>
+
+        <div class="question">Kamu suka nggak sama ucapan ini? 😳</div>
+
+        <div class="buttons">
+            <button id="btn-yes" class="btn-yes">Ya 💗</button>
+            <button class="btn-no" onclick="goNext()">Tidak 🙄</button>
+        </div>
+    </div>
+
+    <script>
+        const btnYes = document.getElementById("btn-yes");
+
+        btnYes.addEventListener("mouseover", () => {
+            btnYes.classList.add("move");
+            const x = Math.random() * 260 - 130;
+            const y = Math.random() * 160 - 80;
+            btnYes.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        function goNext() {
+            window.location.href = "slide2.html";
+        }
+    </script>
+</body>
+</html>

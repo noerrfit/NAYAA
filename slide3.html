@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slide 3 - Are You Really My Bestie?</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ffd5b8, #ffeedd);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-container {
+            text-align: center;
+            width: 85%;
+            max-width: 650px;
+            background: rgba(255, 245, 235, 0.4);
+            padding: 35px;
+            border-radius: 22px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 25px rgba(255, 200, 150, 0.4);
+            animation: fadeIn 1.1s ease;
+            border: 1.5px solid rgba(255, 210, 170, 0.7);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 32px;
+            color: #8a5a3b;  /* gold-brown */
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 8px rgba(180,120,80,0.3);
+        }
+
+        .message {
+            font-size: 18px;
+            color: #5e4638;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #8a5a3b;
+        }
+
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .choice {
+            padding: 14px 25px;
+            font-size: 18px;
+            font-weight: 600;
+            background: #fff6ed;
+            border: 1.3px solid #f7c49a;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #654631;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .choice:hover {
+            transform: scale(1.07);
+            background: #ffe0c7;
+        }
+
+        .result {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 15px;
+            min-height: 30px;
+            color: #8a5a3b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <h1 class="title">Are You Really My Bestie? 🤨</h1>
+        <p class="message">Jawab jujur ya! Kita lihat seberapa bestie kamu sebenernya 😌</p>
+
+        <div id="quiz-box">
+            <div id="question" class="question"></div>
+            <div class="choices">
+                <button class="choice" onclick="answer(true)">Ya</button>
+                <button class="choice" onclick="answer(false)">Tidak</button>
+            </div>
+        </div>
+
+        <p id="result" class="result"></p>
+    </div>
+
+    <script>
+        const questions = [
+            "Kamu pernah ngomelin aku nggak?",
+            "Kamu pernah kecewa sama aku?",
+            "Kamu mau tetep temenan sama aku terus kan?",
+            "Kamu bakal dateng kalau aku butuh bantuan?",
+        ];
+
+        let index = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            document.getElementById("question").textContent = questions[index];
+        }
+
+        function answer(isYes) {
+            if (isYes) score++;
+            index++;
+
+            if (index < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById("quiz-box").style.display = "none";
+            const result = document.getElementById("result");
+
+            if (score >= 3) {
+                result.textContent = "Oke oke, kamu bestie sejati 😭💗 Lanjut yaa~";
+            } else if (score === 2) {
+                result.textContent = "Hmm… bestie setengah waktu ya? 😒";
+            } else {
+                result.textContent = "Wah, parah sih 😤 Tapi gapapa, lanjut aja deh…";
+            }
+
+            setTimeout(() => {
+                window.location.href = "slide4.html";
+            }, 1500);
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slide 5 - Birthday Reveal</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ffc6ff, #bde0fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-container {
+            width: 85%;
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(255,255,255,0.45);
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 34px;
+            color: #e03eb0;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.25);
+            margin-bottom: 15px;
+        }
+
+        .message {
+            font-size: 18px;
+            color: #964275;
+            margin-bottom: 25px;
+        }
+
+        .reveal-box {
+            background: rgba(255,255,255,0.3);
+            padding: 25px;
+            border-radius: 18px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 18px rgba(255,255,255,0.35);
+        }
+
+        .reveal-text {
+            font-size: 19px;
+            color: #964275;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .next-btn {
+            padding: 12px 28px;
+            background: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .next-btn:hover {
+            transform: scale(1.08);
+            background: #fa84d7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <h1 class="title">Selamat Ulang Tahun! 🎉🎂</h1>
+        <p class="message">Akhirnya kamu sampai di akhir cerita... tapi ini baru awal harimu 😎✨</p>
+
+        <div class="reveal-box">
+            <p class="reveal-text">
+                Semoga semua yang kamu impikan makin dekat, makin nyata, dan makin mudah kamu raih.  
+                Hari ini spesial, dan kamu lebih spesial lagi ✨
+            </p>
+            <button class="next-btn" onclick="window.location.href='slide6.html'">Lanjut ▶️</button>
+        </div>
+    </div>
+</body>
+</html>
